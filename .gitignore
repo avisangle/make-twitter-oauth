@@ -1,33 +1,41 @@
-# Screenshots and images
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.svg
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# Test files
-test-*.json
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
 
-# Old/deprecated files
-generate-scenario.html
-twitter-oauth-modules.json
+# testing
+/coverage
 
-# macOS
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
 .DS_Store
-.AppleDouble
-.LSOverride
+*.pem
 
-# Logs
-*.log
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
 
-# Editor directories
-.vscode/
-.idea/
-*.swp
-*.swo
+# env files (can opt-in for committing if needed)
+.env*
 
-# Development notes (keep in repo but could exclude if preferred)
-# decisions.md
-# progress.md
-progress.md
-decisions.md
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

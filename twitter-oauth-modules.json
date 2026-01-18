@@ -1,0 +1,83 @@
+{
+  "name": "Twitter OAuth - Token Exchange",
+  "flow": [
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {},
+      "mapper": {
+        "url": "https://api.twitter.com/2/oauth2/token",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          },
+          {
+            "name": "Authorization",
+            "value": "Basic {{base64(\"aFNMWHJoYTRNak9hc0xxMnpmbzM6MTpjaQ:ywSKfP0oqleB5bvDfVQwQvJEJ0ny6AeN5qvhwpl-u0p60wpoYX\")}}"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "body": "grant_type=authorization_code&code={{1.code}}&redirect_uri=https%3A%2F%2Fhook.eu2.make.com%2Fo63n74mb82ingftdawlvjltowvmge51v&code_verifier=_PG-PnoZKV1YgceK_Kg060t_blQ3.I2z1peN~MO-7P6"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "method": {
+              "mode": "chose",
+              "label": "POST"
+            },
+            "headers": {
+              "mode": "chose",
+              "items": [
+                null,
+                null
+              ]
+            },
+            "qs": {
+              "mode": "chose"
+            },
+            "bodyType": {
+              "label": "Raw"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "status": "200",
+        "body": "✅ Success!\\n\\nAccess Token: {{2.data.access_token}}\\n\\nRefresh Token: {{2.data.refresh_token}}\\n\\nExpires in: {{2.data.expires_in}} seconds",
+        "headers": []
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "sequential": false
+    }
+  }
+}

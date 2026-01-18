@@ -1,0 +1,71 @@
+{
+  "name": "Twitter OAuth Test",
+  "flow": [
+    {
+      "id": 1,
+      "module": "util:SetVariable2",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "name": "auth_code",
+        "scope": "roundtrip",
+        "value": "PASTE_YOUR_AUTH_CODE_HERE"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "scope": {
+              "label": "One cycle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": false
+      },
+      "mapper": {
+        "url": "https://api.twitter.com/2/oauth2/token",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          },
+          {
+            "name": "Authorization",
+            "value": "Basic {{base64(\"YOUR_CLIENT_ID:YOUR_CLIENT_SECRET\")}}"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "data": "grant_type=authorization_code&code={{1.auth_code}}&redirect_uri=https%3A%2F%2Fwww.make.com%2Foauth%2Fcb%2Foauth2&code_verifier=YOUR_CODE_VERIFIER"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": false,
+      "sequential": false
+    }
+  }
+}

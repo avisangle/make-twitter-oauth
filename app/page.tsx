@@ -83,14 +83,17 @@ export default function OAuthWizardPage() {
     }
 
     const handleOpenTwitterAuth = () => {
-        window.open(authUrl, '_blank')
+        window.open(authUrl, '_blank', 'noopener')
         nextStep()
     }
 
-    const handleExtractCode = () => {
-        const { code, state: extractedState } = extractAuthCodeFromUrl(redirectUrlInput)
+    const handleExtractCode = (redirectUrl: string) => {
+        const { code, state: extractedState } = extractAuthCodeFromUrl(redirectUrl)
 
-        if (code && extractedState) {
+        if (code && extractedState && extractedState !== state) {
+            alert("The state in this URL does not match this session. Please authorize again from Step 3 and paste the new URL.")
+            setExtractedSuccess(false)
+        } else if (code && extractedState) {
             setAuthCode(code)
             setResultState(extractedState)
             setExtractedSuccess(true)
@@ -413,15 +416,16 @@ export default function OAuthWizardPage() {
                                             placeholder="https://www.make.com/oauth/cb/oauth2?code=...&state=..."
                                             value={redirectUrlInput}
                                             onChange={(e) => {
-                                                setRedirectUrlInput(e.target.value)
-                                                // Auto trigger extract if pasted
-                                                if (e.target.value.includes("code=")) {
-                                                    // Defer slightly to allow state update
-                                                    setTimeout(handleExtractCode, 100);
+                                                const value = e.target.value
+                                                setRedirectUrlInput(value)
+                                                // Auto-extract once the URL is complete and belongs to this session
+                                                const extracted = extractAuthCodeFromUrl(value)
+                                                if (extracted.code && extracted.state === state) {
+                                                    handleExtractCode(value)
                                                 }
                                             }}
                                         />
-                                        <Button onClick={handleExtractCode} className="w-full mt-2" variant="outline">
+                                        <Button onClick={() => handleExtractCode(redirectUrlInput)} className="w-full mt-2" variant="outline">
                                             Extract Code Manually
                                         </Button>
                                     </div>
